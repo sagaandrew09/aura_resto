@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Fashion House — Wear the Light You Carry</title>
+<meta name="description" content="Aura Fashion House is a premium fashion label for dresses, shoes, handbags, watches, jewelry and accessories for men and women. Shop the new collection.">
+<meta name="keywords" content="Aura Fashion House, luxury fashion, dresses, handbags, watches, jewelry, men's fashion, women's fashion, shoes, accessories">
+<meta property="og:title" content="Aura Fashion House — Wear the Light You Carry">
+<meta property="og:description" content="Premium dresses, shoes, handbags, watches, jewelry and accessories. Shop the new Aura collection.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='none' stroke='%23b08d57' stroke-width='6'/%3E%3Ctext x='50' y='66' font-size='54' text-anchor='middle' fill='%23b08d57' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0c0c0d;
+  --ink-soft:#17161a;
+  --ink-soft2:#201f24;
+  --bone:#f3ede0;
+  --bone-dim:#e7ded0;
+  --bone-line: rgba(243,237,224,0.14);
+  --brass:#b08d57;
+  --brass-light:#d8bd8a;
+  --emerald:#21362c;
+  --emerald-light:#33503f;
+  --clay:#a5615a;
+  --white:#ffffff;
+  --shadow: 0 20px 60px rgba(0,0,0,0.35);
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+body{
+  font-family:var(--sans);
+  background:var(--bone);
+  color:var(--ink);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+input,select,textarea{font-family:inherit;}
+ul{list-style:none;}
+.container{max-width:1360px;margin:0 auto;padding:0 32px;}
+@media(max-width:640px){.container{padding:0 20px;}}
+
+.eyebrow{
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:0.28em;
+  text-transform:uppercase;
+  color:var(--brass);
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--brass);display:inline-block;}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-0.01em;line-height:1.05;}
+.section{padding:120px 0;}
+@media(max-width:900px){.section{padding:80px 0;}}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(32px,4.2vw,54px);margin-top:16px;}
+.section-head p{margin-top:18px;font-size:16px;line-height:1.7;color:#3c3a35;}
+.section-dark{background:var(--ink);color:var(--bone);}
+.section-dark .section-head p{color:rgba(243,237,224,0.68);}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 34px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;
+  border-radius:2px;transition:all .45s var(--ease);white-space:nowrap;
+}
+.btn-primary{background:var(--brass);color:var(--ink);}
+.btn-primary:hover{background:var(--brass-light);transform:translateY(-2px);}
+.btn-outline{border:1px solid var(--bone-line);color:var(--bone);}
+.btn-outline:hover{background:var(--bone);color:var(--ink);}
+.btn-outline-dark{border:1px solid rgba(12,12,13,0.3);color:var(--ink);}
+.btn-outline-dark:hover{background:var(--ink);color:var(--bone);}
+.btn-ghost{padding:0;letter-spacing:0.2em;font-size:11px;text-transform:uppercase;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:4px;}
+
+/* ============ LOADER ============ */
+#loader{
+  position:fixed;inset:0;background:var(--ink);z-index:9999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;
+  transition:opacity .8s var(--ease), visibility .8s var(--ease);
+}
+#loader.hide{opacity:0;visibility:hidden;}
+.aura-mark{width:74px;height:74px;position:relative;}
+.aura-mark svg{width:100%;height:100%;}
+.aura-mark circle{fill:none;stroke:var(--brass);stroke-width:1.4;stroke-dasharray:230;stroke-dashoffset:230;animation:draw 1.6s var(--ease) forwards infinite;}
+@keyframes draw{
+  0%{stroke-dashoffset:230;opacity:.3;}
+  50%{stroke-dashoffset:0;opacity:1;}
+  100%{stroke-dashoffset:-230;opacity:.3;}
+}
+.aura-mark .letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;color:var(--brass-light);}
+.loader-label{font-size:11px;letter-spacing:0.35em;text-transform:uppercase;color:var(--bone-dim);}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:transparent;
+  transition:background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease);
+  padding:26px 0;
+}
+header.scrolled{background:rgba(12,12,13,0.92);backdrop-filter:blur(10px);padding:16px 0;box-shadow:0 10px 40px rgba(0,0,0,0.25);}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.logo{display:flex;align-items:center;gap:12px;color:var(--bone);}
+.logo .ring{width:34px;height:34px;position:relative;flex-shrink:0;}
+.logo .ring svg{width:100%;height:100%;}
+.logo .ring circle{fill:none;stroke:var(--brass);stroke-width:1.5;}
+.logo .ring .letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;}
+.logo-text{font-family:var(--serif);font-size:20px;letter-spacing:0.02em;}
+.logo-text small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:0.3em;color:var(--brass-light);text-transform:uppercase;margin-top:2px;}
+
+.nav-links{display:flex;align-items:center;gap:34px;}
+.nav-links a{font-size:11.5px;letter-spacing:0.15em;text-transform:uppercase;color:var(--bone-dim);font-weight:500;position:relative;padding-bottom:4px;}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brass);transition:width .35s var(--ease);}
+.nav-links a:hover{color:var(--bone);}
+.nav-links a:hover::after{width:100%;}
+
+.nav-actions{display:flex;align-items:center;gap:20px;}
+.icon-btn{position:relative;color:var(--bone);width:22px;height:22px;display:flex;align-items:center;justify-content:center;transition:color .3s;}
+.icon-btn:hover{color:var(--brass-light);}
+.icon-btn svg{width:19px;height:19px;}
+.badge-count{position:absolute;top:-9px;right:-10px;background:var(--brass);color:var(--ink);font-size:10px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.hamburger{display:none;flex-direction:column;gap:5px;width:24px;}
+.hamburger span{height:1.5px;background:var(--bone);width:100%;transition:all .3s var(--ease);}
+@media(max-width:980px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* mobile menu */
+.mobile-menu{
+  position:fixed;top:0;right:0;width:min(340px,86vw);height:100vh;background:var(--ink);z-index:1200;
+  transform:translateX(100%);transition:transform .5s var(--ease);padding:100px 34px 40px;
+  display:flex;flex-direction:column;gap:26px;overflow-y:auto;
+}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-menu a{font-family:var(--serif);font-size:24px;color:var(--bone);}
+.mobile-menu .mm-close{position:absolute;top:32px;right:32px;color:var(--bone);width:24px;height:24px;}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:1100;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;}
+.scrim.show{opacity:1;visibility:visible;}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;position:relative;display:flex;align-items:flex-end;
+  background:linear-gradient(180deg, rgba(12,12,13,0.15) 0%, rgba(12,12,13,0.55) 68%, rgba(12,12,13,0.92) 100%),
+  url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=80') center 22%/cover no-repeat;
+  color:var(--bone);padding-top:140px;
+}
+.hero-inner{width:100%;padding-bottom:90px;position:relative;z-index:2;}
+.hero-grid{display:grid;grid-template-columns:1.3fr 0.7fr;gap:60px;align-items:end;}
+.hero .eyebrow{color:var(--brass-light);}
+.hero h1{font-size:clamp(44px,7vw,96px);margin-top:20px;max-width:780px;}
+.hero h1 em{font-style:italic;color:var(--brass-light);}
+.hero-slogan{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.6vw,20px);color:var(--bone-dim);margin-top:22px;max-width:460px;}
+.hero-ctas{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;}
+.hero-side{border-left:1px solid var(--bone-line);padding-left:36px;}
+.hero-side p{font-size:14px;line-height:1.75;color:rgba(243,237,224,0.72);}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-side{border-left:none;border-top:1px solid var(--bone-line);padding-left:0;padding-top:24px;}
+}
+.scroll-cue{position:absolute;right:32px;bottom:32px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--bone-dim);z-index:2;}
+.scroll-cue .line{width:1px;height:46px;background:linear-gradient(var(--brass-light),transparent);animation:pulseLine 1.8s ease-in-out infinite;}
+@keyframes pulseLine{0%,100%{opacity:.3;}50%{opacity:1;}}
+.scroll-cue span{font-size:9.5px;letter-spacing:0.3em;text-transform:uppercase;writing-mode:vertical-rl;}
+@media(max-width:640px){.scroll-cue{display:none;}}
+
+/* ============ MARQUEE ============ */
+.marquee-strip{background:var(--brass);color:var(--ink);overflow:hidden;padding:16px 0;white-space:nowrap;}
+.marquee-track{display:inline-flex;animation:scroll-left 32s linear infinite;}
+.marquee-track span{font-family:var(--serif);font-style:italic;font-size:20px;padding:0 34px;display:inline-flex;align-items:center;gap:34px;}
+.marquee-track span::after{content:"◆";font-size:11px;font-style:normal;}
+@keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:70px;align-items:center;}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:44px;}}
+.about-media{position:relative;}
+.about-media img{width:100%;height:560px;object-fit:cover;border-radius:2px;}
+.about-media .float-card{
+  position:absolute;bottom:-28px;left:-28px;background:var(--ink);color:var(--bone);
+  padding:26px 30px;max-width:230px;box-shadow:var(--shadow);
+}
+.about-media .float-card .num{font-family:var(--serif);font-size:36px;color:var(--brass-light);}
+.about-media .float-card p{font-size:12px;letter-spacing:0.05em;color:rgba(243,237,224,0.7);margin-top:6px;line-height:1.5;}
+@media(max-width:640px){.about-media img{height:400px;}.about-media .float-card{position:static;margin-top:16px;max-width:100%;}}
+.about-copy p{font-size:16px;line-height:1.85;color:#3c3a35;margin-bottom:20px;}
+.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px;}
+.pillar{border-top:1px solid rgba(12,12,13,0.15);padding-top:16px;}
+.pillar h4{font-size:15px;font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;}
+.pillar p{font-size:13.5px;color:#5c5850;margin-top:8px;line-height:1.6;}
+
+/* ============ COLLECTIONS ============ */
+.collections-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:220px;gap:14px;}
+.collection-card{
+  position:relative;overflow:hidden;border-radius:2px;color:var(--bone);cursor:pointer;
+}
+.collection-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+.collection-card:hover img{transform:scale(1.08);}
+.collection-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,0.05),rgba(12,12,13,0.82));}
+.collection-card .label{position:absolute;left:22px;bottom:20px;z-index:2;}
+.collection-card .label .eyebrow{color:var(--brass-light);}
+.collection-card .label h3{font-size:24px;margin-top:8px;}
+.collection-card .label span.cta{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:all .35s var(--ease);display:inline-block;margin-top:10px;border-bottom:1px solid var(--brass-light);color:var(--brass-light);}
+.collection-card:hover .label span.cta{opacity:1;transform:translateY(0);}
+.c-womens{grid-column:span 2;grid-row:span 2;}
+.c-mens{grid-column:span 2;grid-row:span 1;}
+.c-bags{grid-column:span 2;grid-row:span 1;}
+.c-shoes{grid-column:span 2;grid-row:span 1;}
+.c-access{grid-column:span 2;grid-row:span 1;}
+.c-new{grid-column:span 2;grid-row:span 2;}
+@media(max-width:980px){
+  .collections-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:240px;}
+  .c-womens,.c-new,.c-mens,.c-bags,.c-shoes,.c-access{grid-column:span 1;grid-row:span 1;}
+}
+
+/* ============ SHOP / FILTERS ============ */
+.shop-toolbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:36px;padding-bottom:26px;border-bottom:1px solid rgba(12,12,13,0.12);}
+.search-box{position:relative;flex:1;min-width:220px;max-width:380px;}
+.search-box input{width:100%;padding:13px 40px 13px 16px;background:var(--white);border:1px solid rgba(12,12,13,0.15);font-size:13.5px;}
+.search-box input:focus{outline:none;border-color:var(--brass);}
+.search-box svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#8a8578;}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;}
+.filter-select{padding:12px 14px;border:1px solid rgba(12,12,13,0.15);background:var(--white);font-size:12.5px;letter-spacing:0.02em;color:var(--ink);min-width:140px;}
+.filter-select:focus{outline:none;border-color:var(--brass);}
+.filter-chip-toggle{padding:12px 18px;border:1px solid rgba(12,12,13,0.15);background:var(--white);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;transition:all .3s;}
+.filter-chip-toggle.active{background:var(--ink);color:var(--bone);border-color:var(--ink);}
+.results-count{font-size:12.5px;color:#6b675e;letter-spacing:0.04em;margin-bottom:26px;}
+
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px;}
+@media(max-width:1080px){.product-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:760px){.product-grid{grid-template-columns:repeat(2,1fr);gap:20px 14px;}}
+@media(max-width:460px){.product-grid{grid-template-columns:1fr 1fr;}}
+
+.product-card{background:var(--white);position:relative;transition:transform .4s var(--ease);}
+.product-media{position:relative;overflow:hidden;aspect-ratio:3/4;background:#e4ddcd;}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+.product-card:hover .product-media img{transform:scale(1.06);}
+.product-badge{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bone);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 10px;z-index:2;}
+.product-badge.sale{background:var(--clay);}
+.product-look{position:absolute;top:12px;right:12px;font-family:var(--serif);font-style:italic;font-size:11px;color:rgba(255,255,255,0.85);z-index:2;letter-spacing:0.03em;}
+.product-quick{
+  position:absolute;left:0;right:0;bottom:0;display:flex;gap:1px;
+  transform:translateY(100%);transition:transform .4s var(--ease);z-index:2;
+}
+.product-card:hover .product-quick{transform:translateY(0);}
+.product-quick button{flex:1;background:var(--ink);color:var(--bone);padding:12px 8px;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .3s;}
+.product-quick button:hover{background:var(--brass);color:var(--ink);}
+.product-quick svg{width:14px;height:14px;}
+.wish-btn{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.9);display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.wish-btn svg{width:16px;height:16px;stroke:var(--ink);fill:none;transition:all .3s;}
+.wish-btn.active svg{fill:var(--clay);stroke:var(--clay);}
+.product-body{padding:18px 4px 6px;}
+.product-cat{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--brass);font-weight:600;}
+.product-name{font-family:var(--serif);font-size:18px;margin-top:6px;}
+.product-desc{font-size:12.5px;color:#6b675e;margin-top:6px;line-height:1.5;}
+.product-price{margin-top:10px;font-size:15px;font-weight:600;display:flex;gap:10px;align-items:baseline;}
+.product-price .old{text-decoration:line-through;color:#a19c8e;font-weight:400;font-size:13px;}
+.load-more-wrap{text-align:center;margin-top:50px;}
+
+/* ============ GALLERY ============ */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+.gallery-item{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer;}
+.gallery-item:nth-child(3n+2){aspect-ratio:3/4.6;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease), filter .5s;filter:grayscale(15%);}
+.gallery-item:hover img{transform:scale(1.09);filter:grayscale(0%);}
+.gallery-item::after{content:"";position:absolute;inset:0;background:rgba(12,12,13,0);transition:background .4s;}
+.gallery-item:hover::after{background:rgba(12,12,13,0.18);}
+.gallery-item .g-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s;}
+.gallery-item:hover .g-icon{opacity:1;}
+.gallery-item .g-icon span{width:44px;height:44px;border:1px solid var(--bone);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--bone);}
+.gallery-item .g-icon svg{width:16px;height:16px;}
+
+/* ============ REVIEWS ============ */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+@media(max-width:900px){.reviews-grid{grid-template-columns:1fr;}}
+.review-card{background:var(--ink-soft);padding:34px 30px;border:1px solid var(--bone-line);opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+.review-card.in{opacity:1;transform:translateY(0);}
+.stars{display:flex;gap:3px;color:var(--brass-light);}
+.stars svg{width:14px;height:14px;fill:var(--brass-light);}
+.review-text{font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.65;margin:18px 0 24px;color:var(--bone-dim);}
+.review-person{display:flex;align-items:center;gap:12px;}
+.review-person img{width:44px;height:44px;border-radius:50%;object-fit:cover;}
+.review-person .name{font-size:13.5px;font-weight:600;}
+.review-person .role{font-size:11.5px;color:rgba(243,237,224,0.5);}
+
+/* ============ NEWSLETTER ============ */
+.newsletter{background:var(--emerald);color:var(--bone);text-align:center;padding:100px 0;}
+.newsletter h2{font-size:clamp(30px,4vw,48px);}
+.newsletter p{margin-top:16px;color:rgba(243,237,224,0.75);max-width:520px;margin-left:auto;margin-right:auto;}
+.newsletter-form{display:flex;max-width:440px;margin:36px auto 0;border-bottom:1px solid rgba(243,237,224,0.4);}
+.newsletter-form input{flex:1;background:transparent;border:none;padding:14px 6px;color:var(--bone);font-size:14px;}
+.newsletter-form input::placeholder{color:rgba(243,237,224,0.5);}
+.newsletter-form input:focus{outline:none;}
+.newsletter-form button{padding:14px 8px;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--brass-light);font-weight:600;}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:44px;}}
+.contact-info-item{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid rgba(12,12,13,0.1);}
+.contact-info-item .ic{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--brass-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-info-item .ic svg{width:16px;height:16px;}
+.contact-info-item h4{font-size:13.5px;text-transform:uppercase;letter-spacing:0.06em;font-family:var(--sans);font-weight:600;}
+.contact-info-item p{font-size:14.5px;color:#4a463f;margin-top:5px;line-height:1.6;}
+.map-box{margin-top:24px;height:200px;background:linear-gradient(135deg,#e4ddcd,#cfc5ac);position:relative;display:flex;align-items:center;justify-content:center;color:#6b675e;font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;border:1px solid rgba(12,12,13,0.1);}
+.form-field{margin-bottom:18px;}
+.form-field label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6b675e;display:block;margin-bottom:8px;}
+.form-field input,.form-field textarea{width:100%;padding:14px 16px;border:1px solid rgba(12,12,13,0.15);background:var(--white);font-size:14px;}
+.form-field input:focus,.form-field textarea:focus{outline:none;border-color:var(--brass);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:520px){.form-row{grid-template-columns:1fr;}}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink);color:var(--bone-dim);padding-top:90px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:60px;border-bottom:1px solid var(--bone-line);}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+.footer-grid h5{font-size:11.5px;letter-spacing:0.15em;text-transform:uppercase;color:var(--brass-light);margin-bottom:20px;font-family:var(--sans);font-weight:600;}
+.footer-grid ul li{margin-bottom:12px;font-size:13.5px;}
+.footer-grid ul li a:hover{color:var(--brass-light);}
+.footer-about p{font-size:13.5px;line-height:1.7;color:rgba(243,237,224,0.6);margin-top:16px;max-width:280px;}
+.footer-social{display:flex;gap:12px;margin-top:22px;}
+.footer-social a{width:36px;height:36px;border:1px solid var(--bone-line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.footer-social a:hover{background:var(--brass);border-color:var(--brass);color:var(--ink);}
+.footer-social svg{width:15px;height:15px;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:26px 0;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(243,237,224,0.5);}
+.footer-credit{text-align:center;padding:22px 0;background:#050505;font-size:12px;color:rgba(243,237,224,0.55);letter-spacing:0.02em;}
+.footer-credit strong{color:var(--brass-light);font-weight:600;}
+
+/* ============ CART DRAWER ============ */
+.drawer{position:fixed;top:0;right:0;width:min(440px,92vw);height:100vh;background:var(--white);z-index:1300;transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;}
+.drawer.open{transform:translateX(0);}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:26px 28px;border-bottom:1px solid rgba(12,12,13,0.1);}
+.drawer-head h3{font-size:20px;}
+.drawer-head button{width:24px;height:24px;}
+.drawer-body{flex:1;overflow-y:auto;padding:20px 28px;}
+.cart-item{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid rgba(12,12,13,0.08);}
+.cart-item img{width:78px;height:96px;object-fit:cover;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-info .nm{font-family:var(--serif);font-size:15px;}
+.cart-item-info .meta{font-size:11.5px;color:#8a8578;margin-top:4px;}
+.cart-item-info .price{font-size:13.5px;font-weight:600;margin-top:8px;}
+.qty-control{display:flex;align-items:center;gap:10px;margin-top:10px;border:1px solid rgba(12,12,13,0.15);width:fit-content;}
+.qty-control button{width:26px;height:26px;font-size:14px;}
+.qty-control span{min-width:18px;text-align:center;font-size:13px;}
+.remove-btn{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--clay);margin-top:8px;}
+.empty-state{text-align:center;padding:60px 20px;color:#8a8578;}
+.empty-state svg{width:44px;height:44px;margin:0 auto 16px;opacity:.4;}
+.drawer-foot{padding:22px 28px 30px;border-top:1px solid rgba(12,12,13,0.1);}
+.sum-row{display:flex;justify-content:space-between;font-size:13.5px;color:#4a463f;margin-bottom:10px;}
+.sum-row.total{font-size:17px;font-weight:700;color:var(--ink);border-top:1px solid rgba(12,12,13,0.1);padding-top:14px;margin-top:14px;}
+.checkout-name{margin-bottom:14px;}
+.checkout-name input{width:100%;padding:13px 14px;border:1px solid rgba(12,12,13,0.15);font-size:13.5px;}
+.checkout-btn{width:100%;background:#25D366;color:#fff;padding:16px;font-size:12.5px;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:2px;}
+.checkout-btn svg{width:18px;height:18px;}
+.checkout-btn:hover{background:#1eb857;}
+
+/* wishlist drawer reuses .drawer */
+.wish-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(12,12,13,0.08);align-items:center;}
+.wish-item img{width:64px;height:78px;object-fit:cover;}
+.wish-item .nm{font-family:var(--serif);font-size:14.5px;}
+.wish-item .price{font-size:13px;color:#6b675e;margin-top:4px;}
+.wish-item-actions{margin-left:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+.wish-item-actions button{font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;}
+.wish-item-actions .add{color:var(--brass);font-weight:700;}
+.wish-item-actions .rm{color:var(--clay);}
+
+/* ============ QUICK VIEW MODAL ============ */
+.modal-overlay{position:fixed;inset:0;background:rgba(12,12,13,0.7);z-index:1400;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;padding:20px;}
+.modal-overlay.show{opacity:1;visibility:visible;}
+.qv-modal{background:var(--white);max-width:940px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;}
+@media(max-width:760px){.qv-modal{grid-template-columns:1fr;}}
+.qv-close{position:absolute;top:18px;right:18px;width:30px;height:30px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:5;box-shadow:0 2px 10px rgba(0,0,0,0.15);}
+.qv-media{position:relative;overflow:hidden;background:#e4ddcd;min-height:340px;}
+.qv-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease);cursor:zoom-in;}
+.qv-media.zoomed img{transform:scale(1.8);cursor:zoom-out;}
+.qv-info{padding:44px 40px;}
+.qv-info .product-cat{}
+.qv-info h2{font-size:28px;margin-top:8px;}
+.qv-info .product-price{font-size:20px;margin:14px 0;}
+.qv-info .desc{font-size:14px;line-height:1.7;color:#4a463f;margin-bottom:22px;}
+.option-group{margin-bottom:20px;}
+.option-group h5{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6b675e;margin-bottom:10px;}
+.size-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.size-pills button{width:42px;height:38px;border:1px solid rgba(12,12,13,0.2);font-size:12px;transition:all .25s;}
+.size-pills button.sel{background:var(--ink);color:var(--bone);border-color:var(--ink);}
+.color-dots{display:flex;gap:10px;}
+.color-dots button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;position:relative;}
+.color-dots button.sel{border-color:var(--brass);}
+.qv-actions{display:flex;gap:12px;margin-top:26px;}
+.qv-actions .btn-primary{flex:1;}
+.qv-actions .icon-square{width:52px;height:52px;border:1px solid rgba(12,12,13,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.qv-actions .icon-square svg{width:18px;height:18px;}
+
+/* ============ TOAST ============ */
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bone);padding:16px 26px;font-size:13px;letter-spacing:0.03em;z-index:2000;opacity:0;visibility:hidden;transition:all .4s var(--ease);display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);}
+#toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+#toast svg{width:16px;height:16px;color:var(--brass-light);flex-shrink:0;}
+
+/* ============ BACK TO TOP ============ */
+#backTop{position:fixed;bottom:28px;right:28px;width:48px;height:48px;background:var(--ink);color:var(--bone);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:800;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .4s var(--ease);}
+#backTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+#backTop:hover{background:var(--brass);color:var(--ink);}
+#backTop svg{width:18px;height:18px;}
+
+/* ============ REVEAL ANIMATION ============ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+
+.divider-fade{height:1px;background:linear-gradient(90deg,transparent,rgba(12,12,13,0.15),transparent);}
+</style>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader">
+  <div class="aura-mark">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/></svg>
+    <div class="letter">A</div>
+  </div>
+  <div class="loader-label">Aura Fashion House</div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo">
+      <span class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/></svg><span class="letter">A</span></span>
+      <span class="logo-text">AURA<small>Fashion House</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#collections">Collections</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="wishToggle" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7.5-4.6-10-9.1C.5 8.2 2.4 5 5.9 5c2 0 3.4 1 6.1 3.6C14.7 6 16.1 5 18.1 5c3.5 0 5.4 3.2 3.9 6.9C19.5 16.4 12 21 12 21z"/></svg>
+        <span class="badge-count" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartToggle" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.5 9.5a2 2 0 0 1-2 1.7H8.7a2 2 0 0 1-2-1.7L5 3H2"/><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg>
+        <span class="badge-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <!-- search bar dropdown -->
+  <div class="container" id="headerSearchWrap" style="max-height:0;overflow:hidden;transition:max-height .4s var(--ease);">
+    <div style="padding:16px 0;">
+      <input type="text" id="headerSearchInput" placeholder="Search dresses, shoes, bags, watches…" style="width:100%;background:rgba(243,237,224,0.08);border:1px solid var(--bone-line);color:var(--bone);padding:14px 16px;font-size:14px;">
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <a href="#collections">Collections</a>
+  <a href="#shop">Shop</a>
+  <a href="#about">About</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Fall / Winter Collection</span>
+        <h1>Wear the <em>light</em><br>you carry.</h1>
+        <p class="hero-slogan">"Aura is not what you put on — it's what people feel when you enter the room."</p>
+        <div class="hero-ctas">
+          <a href="#shop" class="btn btn-primary">Shop Now</a>
+          <a href="#collections" class="btn btn-outline">New Collection</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <p>Aura Fashion House is a Cameroon-born, internationally minded fashion house crafting dresses, footwear, leather goods, watches and fine accessories for men and women who dress with intention.</p>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Dresses</span><span>Shoes</span><span>Handbags</span><span>Watches</span><span>Jewelry</span><span>Accessories</span><span>Men's Fashion</span><span>Women's Fashion</span>
+    <span>Dresses</span><span>Shoes</span><span>Handbags</span><span>Watches</span><span>Jewelry</span><span>Accessories</span><span>Men's Fashion</span><span>Women's Fashion</span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-media reveal">
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=80" alt="Aura Fashion House atelier" onerror="this.src='https://picsum.photos/seed/aura-about/900/1100'">
+      <div class="float-card">
+        <div class="num">12+</div>
+        <p>Years crafting garments &amp; accessories for a global clientele</p>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">Our Story</span>
+      <h2>A house built on light, craft and confidence.</h2>
+      <p>Aura Fashion House began as a small atelier in Douala with a single conviction: that clothing should do more than cover — it should carry presence. What started with hand-finished dresses for a handful of loyal clients has grown into a full house spanning ready-to-wear, footwear, leather goods, fine jewelry and timepieces, shipped to customers across Africa, Europe and beyond.</p>
+      <p>Every piece is chosen or crafted with the same question in mind: does this help someone walk into a room and feel unmistakably like themselves? That question is our mission. Our vision is a wardrobe without compromise — where premium materials, honest pricing and personal service are never mutually exclusive.</p>
+      <div class="about-pillars">
+        <div class="pillar"><h4>Considered Craft</h4><p>Small-batch production and hand-finished detailing on every garment and accessory.</p></div>
+        <div class="pillar"><h4>Honest Luxury</h4><p>Premium materials and fair pricing — no markup for a name alone.</p></div>
+        <div class="pillar"><h4>Personal Service</h4><p>Real conversations over WhatsApp with a stylist, from sizing to styling.</p></div>
+        <div class="pillar"><h4>Global Standard</h4><p>Designed to sit beside any international fashion house, made accessible at home.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section class="section section-dark" id="collections">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Featured Collections</span>
+      <h2>Curated for every version of you.</h2>
+      <p>Six edits, one house. Explore the pieces defining this season at Aura.</p>
+    </div>
+    <div class="collections-grid reveal">
+      <div class="collection-card c-womens" data-filter="women" onclick="scrollToShop('women')">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Women's Collection" onerror="this.src='https://picsum.photos/seed/aura-women/700/900'">
+        <div class="label"><span class="eyebrow">Edit 01</span><h3>Women's Collection</h3><span class="cta">Explore →</span></div>
+      </div>
+      <div class="collection-card c-mens" data-filter="men" onclick="scrollToShop('men')">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80" alt="Men's Collection" onerror="this.src='https://picsum.photos/seed/aura-men/700/500'">
+        <div class="label"><span class="eyebrow">Edit 02</span><h3>Men's Collection</h3><span class="cta">Explore →</span></div>
+      </div>
+      <div class="collection-card c-bags" data-filter="handbags" onclick="scrollToShop('handbags')">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80" alt="Luxury Bags" onerror="this.src='https://picsum.photos/seed/aura-bags/700/500'">
+        <div class="label"><span class="eyebrow">Edit 03</span><h3>Luxury Bags</h3><span class="cta">Explore →</span></div>
+      </div>
+      <div class="collection-card c-shoes" data-filter="shoes" onclick="scrollToShop('shoes')">
+        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=900&q=80" alt="Premium Shoes" onerror="this.src='https://picsum.photos/seed/aura-shoes/700/500'">
+        <div class="label"><span class="eyebrow">Edit 04</span><h3>Premium Shoes</h3><span class="cta">Explore →</span></div>
+      </div>
+      <div class="collection-card c-access" data-filter="accessories" onclick="scrollToShop('accessories')">
+        <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=900&q=80" alt="Accessories" onerror="this.src='https://picsum.photos/seed/aura-acc/700/500'">
+        <div class="label"><span class="eyebrow">Edit 05</span><h3>Accessories</h3><span class="cta">Explore →</span></div>
+      </div>
+      <div class="collection-card c-new" data-filter="new" onclick="scrollToShop('new')">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=80" alt="New Arrivals" onerror="this.src='https://picsum.photos/seed/aura-new/700/900'">
+        <div class="label"><span class="eyebrow">Edit 06</span><h3>New Arrivals</h3><span class="cta">Explore →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="section" id="shop">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Catalog</span>
+      <h2>Shop the full house.</h2>
+      <p>Filter by category, size, color, price or new arrivals — every piece ships with the Aura signature packaging.</p>
+    </div>
+
+    <div class="shop-toolbar reveal">
+      <div class="search-box">
+        <input type="text" id="shopSearch" placeholder="Search products…">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </div>
+      <div class="filter-row">
+        <select class="filter-select" id="catFilter">
+          <option value="all">All Categories</option>
+          <option value="dresses">Dresses</option>
+          <option value="shoes">Shoes</option>
+          <option value="handbags">Handbags</option>
+          <option value="watches">Watches</option>
+          <option value="jewelry">Jewelry</option>
+          <option value="accessories">Accessories</option>
+          <option value="men">Men's Fashion</option>
+          <option value="women">Women's Fashion</option>
+        </select>
+        <select class="filter-select" id="priceFilter">
+          <option value="all">All Prices</option>
+          <option value="0-100">Under $100</option>
+          <option value="100-250">$100 – $250</option>
+          <option value="250-500">$250 – $500</option>
+          <option value="500-99999">$500+</option>
+        </select>
+        <select class="filter-select" id="sizeFilter">
+          <option value="all">All Sizes</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="One Size">One Size</option>
+        </select>
+        <select class="filter-select" id="colorFilter">
+          <option value="all">All Colors</option>
+          <option value="Black">Black</option>
+          <option value="Gold">Gold</option>
+          <option value="Ivory">Ivory</option>
+          <option value="Emerald">Emerald</option>
+          <option value="Clay">Clay</option>
+          <option value="Brown">Brown</option>
+          <option value="Silver">Silver</option>
+        </select>
+        <button class="filter-chip-toggle" id="newOnlyBtn">New Arrivals Only</button>
+      </div>
+    </div>
+
+    <p class="results-count" id="resultsCount"></p>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+      <button class="btn btn-outline-dark" id="loadMoreBtn">Load More</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section section-dark" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Editorial</span>
+      <h2>The Aura gallery.</h2>
+      <p>A look inside our latest campaign — shot for the room you're about to walk into.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://picsum.photos/seed/g1/700/900'" alt="Editorial look 1"><div class="g-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://picsum.photos/seed/g2/700/900'" alt="Editorial look 2"><div class="g-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://picsum.photos/seed/g3/700/900'" alt="Editorial look 3"><div class="g-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://picsum.photos/seed/g4/700/900'" alt="Editorial look 4"><div class="g-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://picsum.photos/seed/g5/700/900'" alt="Editorial look 5"><div class="g-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://picsum.photos/seed/g6/700/900'" alt="Editorial look 6"><div class="g-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://picsum.photos/seed/g7/700/900'" alt="Editorial look 7"><div class="g-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://picsum.photos/seed/g8/700/900'" alt="Editorial look 8"><div class="g-icon"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="section" id="reviews" style="background:var(--ink);">
+  <div class="container">
+    <div class="section-head reveal" style="color:var(--bone);">
+      <span class="eyebrow">Testimonials</span>
+      <h2 style="color:var(--bone);">Loved on every continent.</h2>
+      <p style="color:rgba(243,237,224,0.68);">Real words from the Aura community.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card" data-review>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The emerald gown I ordered fit like it was made for me. Aura's stylist walked me through sizing over WhatsApp before I even paid — that kind of care is rare."</p>
+        <div class="review-person">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://picsum.photos/seed/rev1/100/100'" alt="Customer">
+          <div><div class="name">Amara Njoya</div><div class="role">Yaoundé, Cameroon</div></div>
+        </div>
+      </div>
+      <div class="review-card" data-review>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Ordered the brass watch and a leather belt for my husband. Packaging alone looked like something from a Paris flagship store. Fast delivery too."</p>
+        <div class="review-person">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://picsum.photos/seed/rev2/100/100'" alt="Customer">
+          <div><div class="name">Diane Fotso</div><div class="role">Douala, Cameroon</div></div>
+        </div>
+      </div>
+      <div class="review-card" data-review>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"I've bought designer bags at triple the price with half the finishing quality. Aura's handbag edit is genuinely competitive with international houses."</p>
+        <div class="review-person">
+          <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://picsum.photos/seed/rev3/100/100'" alt="Customer">
+          <div><div class="name">Grace Achu</div><div class="role">London, UK</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter">
+  <div class="container">
+    <span class="eyebrow" style="justify-content:center;">Stay Radiant</span>
+    <h2>Join the Aura circle.</h2>
+    <p>New arrivals, private sales and styling notes — straight to your inbox, never more than twice a month.</p>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <span class="eyebrow">Get In Touch</span>
+      <h2 style="font-size:clamp(28px,3.6vw,42px);margin-top:16px;">We'd love to style you.</h2>
+      <p style="margin-top:14px;color:#4a463f;font-size:15px;line-height:1.7;">Reach us directly or send a message below — our team replies within one business day.</p>
+
+      <div class="contact-info-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2z"/></svg></span>
+        <div><h4>Phone / WhatsApp</h4><p>+237 676 413 713</p></div>
+      </div>
+      <div class="contact-info-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></span>
+        <div><h4>Email</h4><p>contact@aurafashionhouse.com</p></div>
+      </div>
+      <div class="contact-info-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <div><h4>Business Hours</h4><p>Mon – Sat: 9:00 AM – 8:00 PM<br>Sunday: 11:00 AM – 5:00 PM</p></div>
+      </div>
+      <div class="contact-info-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><h4>Showroom</h4><p>Rue de la Mode, Bonanjo District, Douala, Cameroon</p></div>
+      </div>
+      <div class="map-box">Google Maps — Aura Fashion House Showroom</div>
+    </div>
+
+    <div class="reveal">
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-field"><label>Full Name</label><input type="text" required placeholder="Your name"></div>
+          <div class="form-field"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+        </div>
+        <div class="form-field"><label>Subject</label><input type="text" placeholder="How can we help?"></div>
+        <div class="form-field"><label>Message</label><textarea rows="6" required placeholder="Tell us what you're looking for…"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a href="#home" class="logo">
+        <span class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/></svg><span class="letter">A</span></span>
+        <span class="logo-text">AURA<small>Fashion House</small></span>
+      </a>
+      <p>Wear the light you carry. Premium dresses, footwear, leather goods, jewelry and watches for men and women — crafted in Cameroon, worn worldwide.</p>
+      <div class="footer-social">
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3c.3 2 1.7 3.6 4 3.9v2.6c-1.4 0-2.8-.4-4-1.2v6.2a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v2.7a2.8 2.8 0 1 0 2 2.7V3h2.6z"/></svg></a>
+        <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c0-.8 0-1.8.2-2.6l1.4-6s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.5.7 1.5 1.6 0 1-.6 2.5-1 3.9-.2 1.1.6 2 1.7 2 2 0 3.5-2.1 3.5-5.2 0-2.7-2-4.6-4.7-4.6-3.2 0-5.1 2.4-5.1 4.9 0 1 .3 1.9.9 2.6.1.1.1.2.1.3l-.4 1.4c0 .2-.2.3-.4.2-1.3-.6-2.2-2.5-2.2-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2 1-.9 2.2-1.3 3A10 10 0 1 0 12 2z"/></svg></a>
+        <a href="https://wa.me/237676413713" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.1-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 3.9 3.4.5.2 1 .4 1.3.5.5.2 1 .1 1.4.1.4-.1 1.3-.5 1.5-1 .2-.5.2-1 .1-1z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Shop Categories</h5>
+      <ul>
+        <li><a href="#shop" onclick="scrollToShop('dresses')">Dresses</a></li>
+        <li><a href="#shop" onclick="scrollToShop('shoes')">Shoes</a></li>
+        <li><a href="#shop" onclick="scrollToShop('handbags')">Handbags</a></li>
+        <li><a href="#shop" onclick="scrollToShop('watches')">Watches</a></li>
+        <li><a href="#shop" onclick="scrollToShop('jewelry')">Jewelry</a></li>
+        <li><a href="#shop" onclick="scrollToShop('accessories')">Accessories</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Customer Service</h5>
+      <ul>
+        <li><a href="#contact">Shipping Info</a></li>
+        <li><a href="#contact">Returns &amp; Exchanges</a></li>
+        <li><a href="#contact">Size Guide</a></li>
+        <li><a href="#contact">Order Tracking</a></li>
+        <li><a href="#contact">FAQs</a></li>
+        <li><a href="#contact">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Newsletter</h5>
+      <p style="font-size:13px;color:rgba(243,237,224,0.6);margin-bottom:16px;">Get first access to new drops.</p>
+      <form id="footerNewsletterForm" style="display:flex;border-bottom:1px solid var(--bone-line);">
+        <input type="email" required placeholder="Email address" style="flex:1;background:transparent;border:none;padding:10px 4px;color:var(--bone);font-size:13px;">
+        <button type="submit" style="color:var(--brass-light);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Aura Fashion House. All rights reserved.</span>
+    <span>Douala, Cameroon · Worldwide Shipping</span>
+  </div>
+  <div class="footer-credit">Created by <strong>Aura Web Agency</strong> · Contact: +237 676 413 713</div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Bag</h3>
+    <button id="cartClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<!-- ============ WISHLIST DRAWER ============ -->
+<div class="drawer" id="wishDrawer">
+  <div class="drawer-head">
+    <h3>Wishlist</h3>
+    <button id="wishClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body" id="wishBody"></div>
+</div>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="modal-overlay" id="qvOverlay">
+  <div class="qv-modal" id="qvModal"></div>
+</div>
+
+<div id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg><span id="toastMsg">Added to bag</span></div>
+
+<button id="backTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+/* ============================================================
+   AURA FASHION HOUSE — APP SCRIPT
+   ============================================================ */
+
+/* ---------- PRODUCT DATA ---------- */
+const PRODUCTS = [
+  {id:1,name:"Emerald Silk Evening Gown",cat:"dresses",tag:"women",price:289,oldPrice:340,img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",fallback:"p1",desc:"Floor-length silk gown with a fitted bodice and dramatic emerald drape, finished with hand-sewn brass beading at the waist.",sizes:["XS","S","M","L","XL"],colors:["Emerald","Black"],isNew:true,look:"01"},
+  {id:2,name:"Ivory Wrap Midi Dress",cat:"dresses",tag:"women",price:149,img:"https://images.unsplash.com/photo-1568252542512-9fe8fe9c87bb?auto=format&fit=crop&w=700&q=80",fallback:"p2",desc:"A soft crepe midi dress with a self-tie waist, designed to move effortlessly from daywear into evening.",sizes:["XS","S","M","L"],colors:["Ivory","Clay"],isNew:false,look:"02"},
+  {id:3,name:"Aura Signature Heels",cat:"shoes",tag:"women",price:165,img:"https://images.unsplash.com/photo-1596703263926-eb0762ee17e4?auto=format&fit=crop&w=700&q=80",fallback:"p3",desc:"Italian-leather stiletto heels with a brass-tipped heel — the house signature silhouette.",sizes:["S","M","L"],colors:["Black","Gold"],isNew:true,look:"03"},
+  {id:4,name:"Heritage Oxford Loafers",cat:"shoes",tag:"men",price:172,img:"https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=80",fallback:"p4",desc:"Full-grain leather loafers, hand-stitched sole, built for the man who dresses with restraint.",sizes:["M","L","XL"],colors:["Brown","Black"],isNew:false,look:"04"},
+  {id:5,name:"Aura Crescent Handbag",cat:"handbags",tag:"women",price:245,oldPrice:295,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80",fallback:"p5",desc:"Structured crescent silhouette in pebbled leather with a brass Aura clasp and detachable strap.",sizes:["One Size"],colors:["Black","Clay"],isNew:true,look:"05"},
+  {id:6,name:"Classic Tote in Cognac",cat:"handbags",tag:"women",price:210,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",fallback:"p6",desc:"An everyday leather tote roomy enough for a laptop, lined in signature Aura bone canvas.",sizes:["One Size"],colors:["Brown","Black"],isNew:false,look:"06"},
+  {id:7,name:"Aura Brass Chronograph",cat:"watches",tag:"men",price:410,img:"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=80",fallback:"p7",desc:"A brushed steel chronograph with brass indices and a genuine leather strap. Water resistant to 50m.",sizes:["One Size"],colors:["Silver","Gold"],isNew:true,look:"07"},
+  {id:8,name:"Minimalist Rose Gold Watch",cat:"watches",tag:"women",price:325,img:"https://images.unsplash.com/photo-1548171915-e79a380a2a4b?auto=format&fit=crop&w=700&q=80",fallback:"p8",desc:"A slim-profile watch with a sunburst dial and mesh bracelet — quiet luxury for every day.",sizes:["One Size"],colors:["Gold","Silver"],isNew:false,look:"08"},
+  {id:9,name:"Aura Halo Gold Necklace",cat:"jewelry",tag:"women",price:98,img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",fallback:"p9",desc:"18k gold-plated pendant inspired by the Aura ring motif, on a fine adjustable chain.",sizes:["One Size"],colors:["Gold"],isNew:true,look:"09"},
+  {id:10,name:"Statement Hoop Earrings",cat:"jewelry",tag:"women",price:64,img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80",fallback:"p10",desc:"Oversized brushed-gold hoops, lightweight enough for all-day wear.",sizes:["One Size"],colors:["Gold","Silver"],isNew:false,look:"10"},
+  {id:11,name:"Silk Aura Scarf",cat:"accessories",tag:"women",price:58,img:"https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=700&q=80",fallback:"p11",desc:"Hand-rolled hem silk scarf printed with the house's signature ring motif.",sizes:["One Size"],colors:["Ivory","Emerald"],isNew:true,look:"11"},
+  {id:12,name:"Leather Belt, Brass Buckle",cat:"accessories",tag:"men",price:72,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",fallback:"p12",desc:"Full-grain leather belt with a solid brass Aura buckle. Made to age beautifully.",sizes:["S","M","L","XL"],colors:["Brown","Black"],isNew:false,look:"12"},
+  {id:13,name:"Tailored Wool Blazer",cat:"men",tag:"men",price:298,img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=80",fallback:"p13",desc:"A structured wool-blend blazer, single-breasted, tailored for a modern silhouette.",sizes:["S","M","L","XL"],colors:["Black","Brown"],isNew:true,look:"13"},
+  {id:14,name:"Signature Aviator Sunglasses",cat:"accessories",tag:"men",price:89,img:"https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=700&q=80",fallback:"p14",desc:"Polarized brass-frame aviators with the Aura ring etched into the temple.",sizes:["One Size"],colors:["Gold","Black"],isNew:false,look:"14"},
+  {id:15,name:"Aura Satin Slip Dress",cat:"dresses",tag:"women",price:175,oldPrice:210,img:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",fallback:"p15",desc:"Bias-cut satin slip dress that skims the body, cut from a single continuous panel.",sizes:["XS","S","M","L"],colors:["Clay","Black"],isNew:true,look:"15"},
+  {id:16,name:"Court Sneakers, Brass Eyelets",cat:"shoes",tag:"men",price:138,img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=700&q=80",fallback:"p16",desc:"Minimalist leather court sneakers with brass eyelets and a cushioned sole.",sizes:["M","L","XL"],colors:["Ivory","Black"],isNew:false,look:"16"},
+];
+const COLOR_HEX = {Black:"#161616",Gold:"#b08d57",Ivory:"#efe7d6",Emerald:"#21362c",Clay:"#a5615a",Brown:"#5a3d28",Silver:"#c9c9c9"};
+
+/* ---------- STATE (in-memory only) ---------- */
+let cart = [];        // {id, size, color, qty}
+let wishlist = [];     // [id]
+let visibleCount = 8;
+const PAGE_SIZE = 8;
+
+/* ---------- UTIL ---------- */
+function fmt(n){return '$'+n.toFixed(2);}
+function imgFallback(el, seed){ el.onerror=null; el.src='https://picsum.photos/seed/'+seed+'/700/900'; }
+function toast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function findProduct(id){return PRODUCTS.find(p=>p.id===id);}
+
+/* ---------- LOADER ---------- */
+/* Hide as soon as the DOM is ready, with a hard safety cap — never wait on
+   every image (window.load) since a slow/blocked network would hang forever. */
+function hideLoader(){
+  const l=document.getElementById('loader');
+  if(l) l.classList.add('hide');
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(hideLoader,500));
+}else{
+  setTimeout(hideLoader,500);
+}
+setTimeout(hideLoader,2500); // hard safety cap no matter what
+
+/* ---------- HEADER SCROLL ---------- */
+const header=document.getElementById('siteHeader');
+window.addEventListener('scroll',()=>{
+  header.classList.toggle('scrolled', window.scrollY>60);
+  document.getElementById('backTop').classList.toggle('show', window.scrollY>700);
+  revealOnScroll();
+});
+
+/* ---------- MOBILE MENU ---------- */
+const mobileMenu=document.getElementById('mobileMenu'), scrim=document.getElementById('scrim');
+function openMobileMenu(){mobileMenu.classList.add('open');scrim.classList.add('show');}
+function closeMobileMenu(){mobileMenu.classList.remove('open');scrim.classList.remove('show');}
+document.getElementById('hamburgerBtn').addEventListener('click',openMobileMenu);
+document.getElementById('mmClose').addEventListener('click',closeMobileMenu);
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMobileMenu));
+
+/* ---------- HEADER SEARCH TOGGLE ---------- */
+const searchWrap=document.getElementById('headerSearchWrap');
+document.getElementById('searchToggle').addEventListener('click',()=>{
+  const isOpen = searchWrap.style.maxHeight && searchWrap.style.maxHeight!=='0px';
+  searchWrap.style.maxHeight = isOpen ? '0px' : '80px';
+  if(!isOpen) setTimeout(()=>document.getElementById('headerSearchInput').focus(),350);
+});
+document.getElementById('headerSearchInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    document.getElementById('shopSearch').value=e.target.value;
+    renderProducts();
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+  }
+});
+
+/* ---------- SCROLL TO SHOP WITH FILTER ---------- */
+function scrollToShop(filterVal){
+  const catFilter=document.getElementById('catFilter');
+  const newBtn=document.getElementById('newOnlyBtn');
+  newBtn.classList.remove('active');
+  if(filterVal==='new'){ newBtn.classList.add('active'); catFilter.value='all'; }
+  else if(filterVal==='men' || filterVal==='women'){ catFilter.value=filterVal; }
+  else { catFilter.value=filterVal; }
+  visibleCount=8;
+  renderProducts();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+}
+window.scrollToShop=scrollToShop;
+
+/* ---------- PRODUCT RENDERING & FILTERS ---------- */
+function getFilteredProducts(){
+  const search=document.getElementById('shopSearch').value.trim().toLowerCase();
+  const cat=document.getElementById('catFilter').value;
+  const priceRange=document.getElementById('priceFilter').value;
+  const size=document.getElementById('sizeFilter').value;
+  const color=document.getElementById('colorFilter').value;
+  const newOnly=document.getElementById('newOnlyBtn').classList.contains('active');
+
+  return PRODUCTS.filter(p=>{
+    if(search && !(p.name.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search) || p.cat.includes(search))) return false;
+    if(cat!=='all'){
+      if(cat==='men' || cat==='women'){ if(p.tag!==cat) return false; }
+      else if(p.cat!==cat) return false;
+    }
+    if(priceRange!=='all'){
+      const [min,max]=priceRange.split('-').map(Number);
+      if(p.price<min || p.price>max) return false;
+    }
+    if(size!=='all' && !p.sizes.includes(size)) return false;
+    if(color!=='all' && !p.colors.includes(color)) return false;
+    if(newOnly && !p.isNew) return false;
+    return true;
+  });
+}
+
+function productCardHTML(p){
+  const isWished=wishlist.includes(p.id);
+  return `
+  <div class="product-card">
+    <div class="product-media">
+      ${p.isNew?'<span class="product-badge">New</span>':''}
+      ${p.oldPrice?'<span class="product-badge sale" style="top:'+(p.isNew?'44px':'12px')+';">Sale</span>':''}
+      <span class="product-look">Look Nº${p.look}</span>
+      <button class="wish-btn ${isWished?'active':''}" onclick="toggleWishlist(${p.id})" aria-label="Add to wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.5 8.2 2.4 5 5.9 5c2 0 3.4 1 6.1 3.6C14.7 6 16.1 5 18.1 5c3.5 0 5.4 3.2 3.9 6.9C19.5 16.4 12 21 12 21z"/></svg>
+      </button>
+      <img src="${p.img}" alt="${p.name}" onerror="imgFallback(this,'${p.fallback}')">
+      <div class="product-quick">
+        <button onclick="openQuickView(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>Quick View</button>
+        <button onclick="quickAddToCart(${p.id})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.5 9.5a2 2 0 0 1-2 1.7H8.7a2 2 0 0 1-2-1.7L5 3H2"/></svg>Add to Cart</button>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-cat">${p.cat}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-desc">${p.desc}</div>
+      <div class="product-price">${fmt(p.price)} ${p.oldPrice?'<span class="old">'+fmt(p.oldPrice)+'</span>':''}</div>
+    </div>
+  </div>`;
+}
+
+function renderProducts(){
+  const filtered=getFilteredProducts();
+  const grid=document.getElementById('productGrid');
+  const shown=filtered.slice(0,visibleCount);
+  grid.innerHTML = shown.length ? shown.map(productCardHTML).join('') :
+    `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:#8a8578;">
+      <p style="font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:8px;">No pieces match those filters.</p>
+      <p>Try clearing a filter or searching a different term.</p>
+    </div>`;
+  document.getElementById('resultsCount').textContent = filtered.length + ' piece' + (filtered.length===1?'':'s') + ' found';
+  document.getElementById('loadMoreWrap').style.display = filtered.length>visibleCount ? 'block':'none';
+}
+
+['shopSearch','catFilter','priceFilter','sizeFilter','colorFilter'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{visibleCount=8;renderProducts();});
+});
+document.getElementById('newOnlyBtn').addEventListener('click',function(){
+  this.classList.toggle('active');visibleCount=8;renderProducts();
+});
+document.getElementById('loadMoreBtn').addEventListener('click',()=>{visibleCount+=PAGE_SIZE;renderProducts();});
+
+/* ---------- WISHLIST ---------- */
+function toggleWishlist(id){
+  const idx=wishlist.indexOf(id);
+  if(idx>-1){wishlist.splice(idx,1); toast('Removed from wishlist');}
+  else{wishlist.push(id); toast('Added to wishlist');}
+  document.getElementById('wishCount').textContent=wishlist.length;
+  renderProducts();
+  renderWishlistDrawer();
+}
+window.toggleWishlist=toggleWishlist;
+
+function renderWishlistDrawer(){
+  const body=document.getElementById('wishBody');
+  if(!wishlist.length){
+    body.innerHTML=`<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7.5-4.6-10-9.1C.5 8.2 2.4 5 5.9 5c2 0 3.4 1 6.1 3.6C14.7 6 16.1 5 18.1 5c3.5 0 5.4 3.2 3.9 6.9C19.5 16.4 12 21 12 21z"/></svg><p>Your wishlist is empty.</p></div>`;
+    return;
+  }
+  body.innerHTML=wishlist.map(id=>{
+    const p=findProduct(id);
+    return `<div class="wish-item">
+      <img src="${p.img}" onerror="imgFallback(this,'${p.fallback}')" alt="${p.name}">
+      <div><div class="nm">${p.name}</div><div class="price">${fmt(p.price)}</div></div>
+      <div class="wish-item-actions">
+        <button class="add" onclick="quickAddToCart(${p.id});">Add to Bag</button>
+        <button class="rm" onclick="toggleWishlist(${p.id})">Remove</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- CART ---------- */
+function addToCart(id,size,color,qty){
+  qty=qty||1;
+  const existing=cart.find(c=>c.id===id && c.size===size && c.color===color);
+  if(existing){existing.qty+=qty;}
+  else{cart.push({id,size,color,qty});}
+  updateCartUI();
+  toast('Added to bag');
+}
+window.addToCart=addToCart;
+
+function quickAddToCart(id){
+  const p=findProduct(id);
+  addToCart(id, p.sizes[0], p.colors[0], 1);
+}
+window.quickAddToCart=quickAddToCart;
+
+function updateCartUI(){
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  renderCartDrawer();
+}
+
+function renderCartDrawer(){
+  const body=document.getElementById('cartBody');
+  const foot=document.getElementById('cartFoot');
+  if(!cart.length){
+    body.innerHTML=`<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 7h15l-1.5 9.5a2 2 0 0 1-2 1.7H8.7a2 2 0 0 1-2-1.7L5 3H2"/><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg><p>Your bag is empty.</p></div>`;
+    foot.innerHTML='';
+    return;
+  }
+  body.innerHTML=cart.map((c,i)=>{
+    const p=findProduct(c.id);
+    return `<div class="cart-item">
+      <img src="${p.img}" onerror="imgFallback(this,'${p.fallback}')" alt="${p.name}">
+      <div class="cart-item-info">
+        <div class="nm">${p.name}</div>
+        <div class="meta">Size: ${c.size} · Color: ${c.color}</div>
+        <div class="price">${fmt(p.price*c.qty)}</div>
+        <div class="qty-control">
+          <button onclick="changeQty(${i},-1)">−</button>
+          <span>${c.qty}</span>
+          <button onclick="changeQty(${i},1)">+</button>
+        </div>
+        <div class="remove-btn" role="button" onclick="removeCartItem(${i})" style="cursor:pointer;">Remove</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const subtotal=cart.reduce((s,c)=>s+findProduct(c.id).price*c.qty,0);
+  const shipping = subtotal>0 ? (subtotal>200?0:15) : 0;
+  const total=subtotal+shipping;
+  foot.innerHTML=`
+    <div class="sum-row"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+    <div class="sum-row"><span>Shipping</span><span>${shipping===0?'Free':fmt(shipping)}</span></div>
+    <div class="sum-row total"><span>Total</span><span>${fmt(total)}</span></div>
+    <div class="checkout-name">
+      <input type="text" id="customerNameInput" placeholder="Your full name (for order)">
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg>
+      Checkout via WhatsApp
+    </button>
+  `;
+  document.getElementById('checkoutBtn').addEventListener('click',checkoutViaWhatsApp);
+}
+
+function changeQty(index,delta){
+  cart[index].qty+=delta;
+  if(cart[index].qty<=0) cart.splice(index,1);
+  updateCartUI();
+}
+window.changeQty=changeQty;
+function removeCartItem(index){cart.splice(index,1);updateCartUI();toast('Removed from bag');}
+window.removeCartItem=removeCartItem;
+
+function checkoutViaWhatsApp(){
+  if(!cart.length){toast('Your bag is empty');return;}
+  const nameInput=document.getElementById('customerNameInput');
+  const name=nameInput.value.trim();
+  if(!name){toast('Please enter your name');nameInput.focus();return;}
+  const subtotal=cart.reduce((s,c)=>s+findProduct(c.id).price*c.qty,0);
+  const shipping=subtotal>200?0:15;
+  const total=subtotal+shipping;
+  let msg=`Hello Aura Fashion House! I'd like to place an order.\n\n`;
+  msg+=`Customer: ${name}\n\nOrder Details:\n`;
+  cart.forEach(c=>{
+    const p=findProduct(c.id);
+    msg+=`• ${p.name} (Size: ${c.size}, Color: ${c.color}) x${c.qty} — ${fmt(p.price*c.qty)}\n`;
+  });
+  msg+=`\nSubtotal: ${fmt(subtotal)}\nShipping: ${shipping===0?'Free':fmt(shipping)}\nTotal: ${fmt(total)}\n\nPlease confirm availability and delivery details. Thank you!`;
+  const url=`https://wa.me/237676413713?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+/* ---------- DRAWERS OPEN/CLOSE ---------- */
+const cartDrawer=document.getElementById('cartDrawer'), wishDrawer=document.getElementById('wishDrawer');
+function closeAllDrawers(){cartDrawer.classList.remove('open');wishDrawer.classList.remove('open');scrim.classList.remove('show');}
+document.getElementById('cartToggle').addEventListener('click',()=>{closeAllDrawers();cartDrawer.classList.add('open');scrim.classList.add('show');});
+document.getElementById('cartClose').addEventListener('click',closeAllDrawers);
+document.getElementById('wishToggle').addEventListener('click',()=>{closeAllDrawers();renderWishlistDrawer();wishDrawer.classList.add('open');scrim.classList.add('show');});
+document.getElementById('wishClose').addEventListener('click',closeAllDrawers);
+scrim.addEventListener('click',()=>{closeAllDrawers();closeMobileMenu();closeQuickView();});
+
+/* ---------- QUICK VIEW MODAL ---------- */
+const qvOverlay=document.getElementById('qvOverlay');
+let qvState={size:null,color:null,productId:null};
+
+function openQuickView(id){
+  const p=findProduct(id);
+  qvState={size:p.sizes[0],color:p.colors[0],productId:id};
+  renderQuickView();
+  qvOverlay.classList.add('show');
+}
+window.openQuickView=openQuickView;
+
+function renderQuickView(){
+  const p=findProduct(qvState.productId);
+  const isWished=wishlist.includes(p.id);
+  document.getElementById('qvModal').innerHTML=`
+    <button class="qv-close" onclick="closeQuickView()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="qv-media" id="qvMedia">
+      <img src="${p.img}" onerror="imgFallback(this,'${p.fallback}')" alt="${p.name}" id="qvImg">
+    </div>
+    <div class="qv-info">
+      <div class="product-cat">${p.cat} ${p.isNew?' · New Arrival':''}</div>
+      <h2>${p.name}</h2>
+      <div class="product-price">${fmt(p.price)} ${p.oldPrice?'<span class="old">'+fmt(p.oldPrice)+'</span>':''}</div>
+      <p class="desc">${p.desc}</p>
+      <div class="option-group">
+        <h5>Size</h5>
+        <div class="size-pills">${p.sizes.map(s=>`<button class="${s===qvState.size?'sel':''}" onclick="setQvSize('${s}')">${s}</button>`).join('')}</div>
+      </div>
+      <div class="option-group">
+        <h5>Color</h5>
+        <div class="color-dots">${p.colors.map(c=>`<button class="${c===qvState.color?'sel':''}" style="background:${COLOR_HEX[c]||'#ccc'}" onclick="setQvColor('${c}')" title="${c}"></button>`).join('')}</div>
+      </div>
+      <div class="qv-actions">
+        <button class="btn btn-primary" onclick="addToCart(${p.id},qvState.size,qvState.color,1)">Add to Cart</button>
+        <button class="icon-square" onclick="toggleWishlist(${p.id});renderQuickView();" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="${isWished?'var(--clay)':'none'}" stroke="${isWished?'var(--clay)':'currentColor'}" stroke-width="1.6"><path d="M12 21s-7.5-4.6-10-9.1C.5 8.2 2.4 5 5.9 5c2 0 3.4 1 6.1 3.6C14.7 6 16.1 5 18.1 5c3.5 0 5.4 3.2 3.9 6.9C19.5 16.4 12 21 12 21z"/></svg>
+        </button>
+      </div>
+    </div>
+  `;
+  const media=document.getElementById('qvMedia');
+  media.addEventListener('click',()=>media.classList.toggle('zoomed'));
+}
+function setQvSize(s){qvState.size=s;renderQuickView();}
+function setQvColor(c){qvState.color=c;renderQuickView();}
+window.setQvSize=setQvSize;window.setQvColor=setQvColor;
+function closeQuickView(){qvOverlay.classList.remove('show');}
+window.closeQuickView=closeQuickView;
+qvOverlay.addEventListener('click',e=>{if(e.target===qvOverlay)closeQuickView();});
+
+/* ---------- FORMS (newsletter / contact) ---------- */
+document.getElementById('newsletterForm').addEventListener('submit',function(e){
+  e.preventDefault();this.reset();toast('Welcome to the Aura circle ✦');
+});
+document.getElementById('footerNewsletterForm').addEventListener('submit',function(e){
+  e.preventDefault();this.reset();toast('Subscribed successfully');
+});
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();this.reset();toast('Message sent — we will reply within 1 business day');
+});
+
+/* ---------- BACK TO TOP ---------- */
+document.getElementById('backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ---------- REVEAL ON SCROLL ---------- */
+function revealOnScroll(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight*0.88) el.classList.add('in');
+  });
+  document.querySelectorAll('[data-review]:not(.in)').forEach((el,i)=>{
+    if(el.getBoundingClientRect().top < window.innerHeight*0.9){
+      setTimeout(()=>el.classList.add('in'), i*120);
+    }
+  });
+}
+
+/* ---------- INIT ---------- */
+document.querySelectorAll('.review-card').forEach(el=>el.classList.add('reveal'));
+renderProducts();
+updateCartUI();
+renderWishlistDrawer();
+revealOnScroll();
+window.addEventListener('resize',revealOnScroll);
+</script>
+</body>
+</html>
